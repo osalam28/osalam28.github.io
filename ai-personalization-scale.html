@@ -11,7 +11,7 @@
   <meta property="og:title" content="Capital Group / Personalization — Omar Salam">
   <meta property="og:description" content="Capital Group had a library of research, planning tools and educational content. I led the rollout of a recommendation engine that helped advisors discover material relevant to their needs.">
   <meta property="og:url" content="https://omarsalam.io/ai-personalization-scale.html">
-  <meta property="og:image" content="https://omarsalam.io/assets/portfolio/capital-1200.webp">
+  <meta property="og:image" content="https://omarsalam.io/assets/portfolio/personalization-flow.png">
   <link rel="icon" type="image/svg+xml" href="assets/portfolio/mark.svg">
   <link rel="preload" href="assets/portfolio/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/portfolio/site.css">
@@ -42,11 +42,11 @@
           </div>
           <figure class="cover-img">
             <picture>
-              <source type="image/avif" srcset="assets/portfolio/capital-400.avif 400w, assets/portfolio/capital-760.avif 760w, assets/portfolio/capital-1200.avif 1200w" sizes="(max-width: 680px) 100vw, 47vw">
-              <img src="assets/portfolio/capital-760.webp" srcset="assets/portfolio/capital-400.webp 400w, assets/portfolio/capital-760.webp 760w, assets/portfolio/capital-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 47vw"
-                   width="1200" height="800" alt="An advisor reviews information with a client across a desk." fetchpriority="high" decoding="async">
+              <source media="(max-width: 680px)" srcset="assets/portfolio/personalization-overview.svg">
+              <img src="assets/portfolio/personalization-flow.svg" width="1080" height="720"
+                   alt="A customer profile feeds decision rules and machine-learning ranking. Of three versions of the same modal, the returning visitor sees Continue." fetchpriority="high" decoding="async">
             </picture>
-            <figcaption>Illustrative scene</figcaption>
+            <figcaption>Illustrative model · <a href="assets/portfolio/personalization-flow.svg">View full-size diagram</a></figcaption>
           </figure>
         </div>
       </header>
@@ -63,6 +63,7 @@
           <nav class="contents" aria-label="In this case">
             <p class="minor">In this case</p>
             <a href="#exec">Why discovery needed to change</a>
+            <a href="#personalization-flow">How personalization works</a>
             <a href="#decisions">Giving advisors control</a>
             <a href="#proof">Testing before extending the rollout</a>
             <a href="#artifacts">Tools for reviewing a recommendation</a>
@@ -72,6 +73,11 @@
               <h2>Why discovery needed to change</h2>
               <p>An advisor looking for the next step in a client conversation first had to know what to search for. Search could return hundreds of items sorted by recency. Only 12% of customers engaged with educational content in a given month, even though surveys showed an appetite for guidance.</p>
               <p>I directed the development and rollout of machine-learning personalization across digital marketing and advisor channels. The product question became whether a recommendation helped someone use a piece of research or a planning tool.</p>
+            </section>
+            <section class="chapter" id="personalization-flow">
+              <h2>How personalization works</h2>
+              <p>Take a modal with room for one prompt. A customer data platform (CDP) brings together signals such as recent visits, searches and saved progress. Rules decide which prompts someone can receive. A machine-learning model ranks those options by how relevant each is likely to be.</p>
+              <p>In the illustration, someone returns with a task in progress and sees “Continue.” The same modal can offer “Explore” to someone just getting started or “Get help” to someone who has searched several times for the same thing.</p>
             </section>
             <section class="chapter" id="decisions"><span id="insight" class="legacy-anchor"></span><span id="system" class="legacy-anchor"></span>
               <h2>Giving advisors control</h2>

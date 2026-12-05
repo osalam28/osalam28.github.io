@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">A profile, a decision and three modal variants</title>
+  <desc id="desc">The CDP supplies a profile. Decision logic uses machine learning to choose between Explore, Continue and Get help. Continue is selected.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#345052"/><stop offset="1" stop-color="#102428"/></linearGradient>
+    <pattern id="dot" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#cfdfcf" opacity=".15"/></pattern>
+    <g id="dialog">
+      <rect width="126" height="105" rx="8" fill="#f6f2e7"/>
+      <path d="M0 22h126m-20-15 7 7m0-7-7 7" fill="none" stroke="#a6b6ab" stroke-width="2"/>
+      <rect x="12" y="8" width="12" height="6" rx="1" fill="#82948b"/>
+      <path d="M13 41h54m-54 9h33" fill="none" stroke="#778980" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <rect width="600" height="400" fill="url(#dot)"/>
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-weight="600">
+    <g fill="none" stroke="#c5d9d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="118" y="65" width="147" height="72" rx="11" fill="#294043" stroke="#88a39b"/>
+      <ellipse cx="151" cy="92" rx="13" ry="5"/><path d="M138 92v18c0 7 26 7 26 0V92m-26 9c0 7 26 7 26 0"/>
+      <path d="M266 101h52m-8-7 8 7-8 7" stroke="#ffb481"/>
+      <rect x="326" y="65" width="149" height="72" rx="11" fill="#294043" stroke="#88a39b"/>
+    </g>
+    <text x="178" y="112" fill="#f6f2e7" font-size="30">CDP</text>
+    <text x="401" y="112" text-anchor="middle" fill="#ffba8b" font-size="30">AI / ML</text>
+    <g fill="none" stroke-linejoin="round">
+      <path d="M401 137v43H153q-8 0-8 8v33m256-41h46q8 0 8 8v33" stroke="#9ab0aa" stroke-width="3" stroke-dasharray="4 6"/>
+      <path d="M401 137v32q0 11-11 11h-78q-12 0-12 12v30m-6-8 6 8 6-8" stroke="#ffb481" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(82 233)"><use href="#dialog"/><rect x="10" y="62" width="94" height="31" rx="15.5" fill="#d8e4d6"/><text x="57" y="84" fill="#213739" text-anchor="middle" font-size="19">Explore</text></g>
+    <g transform="translate(237 233)"><rect x="-4" y="-4" width="134" height="113" rx="12" fill="#ffb481"/><use href="#dialog"/><rect x="10" y="62" width="102" height="31" rx="15.5" fill="#263e40"/><text x="61" y="84" fill="#fff7e9" text-anchor="middle" font-size="19">Continue</text></g>
+    <g transform="translate(392 233)"><use href="#dialog"/><rect x="10" y="62" width="97" height="31" rx="15.5" fill="#d8e4d6"/><text x="58" y="84" fill="#213739" text-anchor="middle" font-size="19">Get help</text></g>
+  </g>
+</svg>
