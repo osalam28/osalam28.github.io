@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advisor benchmarking and growth plan · Portfolio preview</title>
+  <style>
+    :root { color-scheme:light; --ink:#20352b; --muted:#506256; --paper:#f6f5ee; --white:#fffef8; --line:#cbd2c5; --forest:#163d31; --lime:#cdec98; --peach:#ffc39b; --serif:Georgia,'Times New Roman',serif; font-family:system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--paper) }
+    * { box-sizing:border-box }
+    body,h1,h2,h3,p,ul,ol { margin:0 }
+    button,input { font:inherit; color:inherit }
+    button { cursor:pointer }
+    [hidden] { display:none!important }
+    a,button,input,summary { touch-action:manipulation }
+    :focus-visible { outline:3px solid #af4f25; outline-offset:4px }
+    h1:focus { outline:none }
+    .container { width:min(1390px,100%); margin:auto; padding-inline:clamp(19px,4.4vw,72px) }
+    header { background:#fdfcf6; border-bottom:1px solid var(--line) }
+    .bar,.brand,.actions,.rowhead,.legend,.foot,.tags { display:flex; align-items:center; gap:12px }
+    .bar { min-height:64px; justify-content:space-between }
+    .brand { font:600 clamp(21px,2vw,28px) var(--serif); letter-spacing:-.06em }
+    .mark { display:inline-flex; gap:3px; align-items:end; transform:skew(-12deg) }
+    .mark i { background:#3f614d; width:5px; height:10px }
+    .mark i:nth-child(2) {height:16px}.mark i:nth-child(3){height:23px}
+    .sample { color:var(--muted); font-size:13px; font-weight:550 }
+    main { padding-block:clamp(25px,3vw,44px) 32px }
+    .intro { display:flex; align-items:end; justify-content:space-between; gap:22px; margin-bottom:24px }
+    h1,h2,h3 { text-wrap:balance }
+    h1 { font:400 clamp(41px,4.9vw,75px)/1.04 var(--serif); letter-spacing:-.065em }
+    .dek { color:var(--muted); margin-top:12px; font-size:clamp(15px,1.22vw,18px); line-height:1.48 }
+    .ghost,.primary { font-weight:620; font-size:14px; border-radius:6px; padding:11px 15px; line-height:1.35 }
+    .ghost { background:transparent; border:1px solid #91a48f; white-space:nowrap }
+    .primary { background:#264735; color:white; border:1px solid #264735; display:inline-flex; align-items:center; gap:16px }
+    .primary:hover {background:#32583f}.ghost:hover {background:#e8eddf}
+    .kicker {font-weight:680;font-size:11px;line-height:1.4;letter-spacing:.115em;text-transform:uppercase}
+    .survey-grid, .result-grid {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:stretch}
+    .card { padding:clamp(22px,2.4vw,36px);border-radius:14px }
+    .paper {border:1px solid var(--line);background:var(--white)}
+    .dark {color:#f5f9ec;background:var(--forest)} .dark .kicker {color:#cce0cc}
+    .survey-form {display:grid;gap:0}
+    .question {display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px;border-bottom:1px solid var(--line);padding:16px 0}
+    .question:first-of-type {padding-top:4px}
+    .question label {font-size:16px;line-height:1.4;max-width:46ch}
+    .field {display:flex;align-items:center;gap:6px;color:var(--muted)}
+    input[type="number"] {border:1px solid #9bac98;border-radius:5px;padding:8px 5px;width:70px;text-align:center;background:#fcfcf8;font-variant-numeric:tabular-nums}
+    .submit {justify-self:start;margin-top:22px}
+    .side-title,.result-title {font:normal clamp(26px,2.6vw,43px)/1.09 var(--serif);letter-spacing:-.045em;margin-top:9px}
+    .walkthrough {list-style:decimal;padding-left:22px;margin-top:22px}
+    .walkthrough li {padding:9px 0 9px 4px;line-height:1.46;color:#e5edda}
+    .dark .text-btn {color:#e3f3cc;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+    .dark :focus-visible {outline-color:var(--lime)}
+    .legend {flex-wrap:wrap;gap:16px;margin:14px 0 18px;color:#e2eadc;font-size:12px}
+    .legend span {display:inline-flex;align-items:center;gap:6px}
+    .legend .dot {border-radius:50%;background:var(--lime);width:10px;height:10px}.legend .dash {height:14px;border-left:2px dashed #f2f0dc}
+    .scores {list-style:none;padding:0}.scores li {padding:15px 0;border-top:1px solid #476552}
+    .rowhead {justify-content:space-between;gap:8px;align-items:baseline}
+    .rowhead h3 {font-size:clamp(15px,1.32vw,20px);font-weight:600;letter-spacing:-.025em}
+    .verdict {font-size:12px;font-weight:650}.up {color:var(--lime)}.down {color:var(--peach)}.even {color:#d7e7df}
+    .track {position:relative;height:6px;border-radius:5px;background:#52705c;margin:15px 5px 10px}
+    .track::before,.track::after {content:"";position:absolute;top:50%;transform:translate(-50%,-50%)}
+    .track::before {left:var(--mine);width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--forest)}
+    .track::after {left:var(--avg);height:17px;border-left:2px dashed #fff9e8}
+    .scoretext {color:#dfeadc;font-size:13px;font-variant-numeric:tabular-nums}
+    .count-summary {color:#e6efdf;font-size:14px;border-top:1px solid #476552;padding-top:14px;line-height:1.5}
+    .rec {display:flex;flex-direction:column;align-items:start}
+    .tags {margin:15px 0 10px;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:600}
+    .type {background:#e7ecd9;padding:5px 9px;border-radius:4px}
+    .rec h2 {font:normal clamp(31px,3.15vw,53px)/1.06 var(--serif);letter-spacing:-.055em;max-width:20ch}
+    .reason {font-size:clamp(15px,1.25vw,18px);line-height:1.48;color:var(--muted);margin-top:12px}
+    .resource-action {padding-top:20px;width:100%;margin-top:auto}
+    .peer {font-size:13px;color:#3d5743;font-weight:600;line-height:1.45;margin-bottom:9px}
+    .more {margin-top:17px}.more h2 {font:normal 24px var(--serif);letter-spacing:-.035em;margin-bottom:8px}
+    .other {display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;padding:13px 0;border:0;border-top:1px solid var(--line);background:none;font-size:15px}
+    .other span:first-child {display:grid;gap:3px}.other small {color:var(--muted);font-size:12px}.other strong {font-weight:620}
+    .foot {justify-content:space-between;align-items:start;border-top:1px solid var(--line);margin-top:18px;padding-top:13px;color:var(--muted);font-size:12px;line-height:1.5}
+    .foot details {max-width:64ch}.foot summary {cursor:pointer;text-underline-offset:3px;text-decoration:underline}.foot details p {margin-top:7px}.disclosure {text-align:right}
+    dialog {width:min(510px,calc(100% - 32px));max-height:85dvh;overflow:auto;background:var(--white);color:var(--ink);border:1px solid #99a895;border-radius:14px;padding:25px;box-shadow:0 20px 70px #10302155}
+    dialog::backdrop {background:#0d241ec7}.modal-top {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+    .close {width:35px;height:35px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px}
+    dialog h2 {font:normal 34px/1.06 var(--serif);letter-spacing:-.05em}
+    dialog p,dialog li {font-size:15px;line-height:1.48}dialog p {margin-top:12px}
+    .inside {margin:15px 0 18px;padding-left:22px}.inside li {padding:3px 0}
+    .evidence {border-left:3px solid #758e63;background:#eef2e7;padding:10px 13px}
+    .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media(max-width:760px) {.survey-grid,.result-grid {grid-template-columns:1fr}.intro {align-items:start;flex-direction:column;gap:14px}.legend {margin-bottom:12px}.foot {display:block}.disclosure {text-align:left;margin-top:8px}.survey-side {order:2}.rec h2 {max-width:none}}
+    @media(max-width:400px) {.question label {font-size:14px}.question {gap:6px}.tag{font-size:11px}.card{padding:18px}.sample{font-size:11px}}
+  </style>
+</head>
+<body>
+<header><div class="bar container"><span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Advisor Benchmark</span><span class="sample">Portfolio demo · Illustrative data</span></div></header>
+<main class="container">
+  <section id="survey" aria-labelledby="surveyTitle">
+    <div class="intro"><div><h1 id="surveyTitle" tabindex="-1">Benchmark your practice</h1><p class="dek">Try the sample answers or change them to build a different growth plan.</p></div></div>
+    <div class="survey-grid"><form class="card paper survey-form" id="answers">
+      <div class="question"><label for="reviews">What percentage of your client households had a review in the past year?</label><div class="field"><input type="number" id="reviews" min="0" max="100" step="1" value="48" required><span aria-hidden="true">%</span></div></div>
+      <div class="question"><label for="followup">What percentage of follow-up actions have an owner and a due date?</label><div class="field"><input type="number" id="followup" min="0" max="100" step="1" value="82" required><span aria-hidden="true">%</span></div></div>
+      <div class="question"><label for="funds">In what percentage of fund discussions do you walk through objectives, fees and risks?</label><div class="field"><input type="number" id="funds" min="0" max="100" step="1" value="52" required><span aria-hidden="true">%</span></div></div>
+      <button class="primary submit" type="submit">Build my growth plan <span aria-hidden="true">→</span></button>
+    </form><aside class="card dark survey-side"><p class="kicker">Your results</p><h2 class="side-title">What you’ll get</h2><ol class="walkthrough"><li>A comparison with the national average of advisors who answered the survey.</li><li>A view of your strengths and where there’s room to improve.</li><li>Capital Group insights selected for the gaps in your results.</li></ol></aside></div>
+  </section>
+  <section id="plan" aria-labelledby="planTitle" hidden>
+    <div class="intro"><div><h1 id="planTitle" tabindex="-1">Your practice growth plan</h1><p class="dek">Your survey answers show where you’re ahead and where Capital Group insights can help.</p></div><button type="button" id="edit" class="ghost">Edit survey answers</button></div>
+    <div class="result-grid">
+      <section class="card dark" aria-labelledby="benchTitle"><p class="kicker">Survey results</p><h2 class="result-title" id="benchTitle">How your practice compares</h2><div class="legend" aria-hidden="true"><span><i class="dot"></i>Your answer</span><span><i class="dash"></i>National respondent average</span></div><ul class="scores" id="scores"></ul><p class="count-summary" id="summary"></p></section>
+      <section class="card paper rec" aria-labelledby="resourceTitle"><p class="kicker">Capital Group insights</p><div class="tags"><span class="type" id="resourceType"></span></div><h2 id="resourceTitle"></h2><p class="reason" id="resourceReason"></p><div class="resource-action" id="resourceAction"><p class="peer" id="peer"></p><button type="button" class="primary" id="open"></button></div></section>
+    </div>
+    <section class="more" id="more" hidden><h2>Also in your plan</h2><div id="others"></div></section>
+  </section>
+  <footer class="foot"><details><summary>About these benchmarks and resources</summary><p>The original experience compared an advisor’s survey responses with the national average of respondents. This portfolio demo uses fictional survey questions and comparison values. Resource titles, activities and readership percentages are examples.</p></details><p class="disclosure">Illustrative reconstruction of the Capital Group advisor experience.</p></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="modal-top"><span class="kicker" id="detailType"></span><button class="close" id="close" aria-label="Close resource">×</button></div><h2 id="detailTitle"></h2><p id="detailWhy"></p><p id="detailPeer" class="evidence"></p><ul id="detailBody" class="inside"></ul><button type="button" class="primary" id="mark"></button><span class="sr" id="dialogStatus" role="status"></span></dialog>
+<script>
+const topics = [
+  {id:'reviews', label:'Client review coverage', mean:64, type:'Knowledge article', title:'A better client review agenda', action:'Read article', use:'Use a short agenda to bring more households into a regular review.', social:'72% of advisors like you read this article.', evidence:'In this example, 18 of 25 advisors with a similar review-coverage gap read this article.', body:['Identify households that have gone longest without a review.','Ask each household which decisions they want to discuss.','Send a short agenda and agree on the next review date.']},
+  {id:'followup', label:'Follow-through on action items', mean:69, type:'Practice tool', title:'A worksheet for closing the loop', action:'Open tool', use:'Give each outstanding client action an owner and a date.', social:'64% of advisors like you opened this tool.', evidence:'In this example, 16 of 25 advisors with a similar follow-through gap opened this tool.', body:['List an action agreed during the last client conversation.','Record who owns it and the date they agreed to follow up.','Review overdue actions before the next client meeting.']},
+  {id:'funds', label:'Fund education in client meetings', mean:60, type:'Fund education', title:'A walkthrough of a fund profile', action:'Explore resource', use:'Prepare for fund conversations by locating objectives, fees and risks in a fund profile.', social:'60% of advisors like you explored this resource.', evidence:'In this example, 15 of 25 advisors with a similar fund-education gap explored this resource.', body:['Find the fund’s stated investment objective in the profile.','Locate the fees and risk disclosures.','Write down the questions a client might ask about those sections.']}
+];
+const element = id => document.getElementById(id);
+const example = { reviews:48, followup:82, funds:52 };
+let answers = {...example};
+let reviewed = new Set();
+let activeResource;
+const storageKey = 'omar-benchmark-survey-v2';
+function valid(value) { return Number.isInteger(value) && value >= 0 && value <= 100; }
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && topics.every(t => valid(saved.answers?.[t.id]))) {
+    answers = saved.answers;
+    reviewed = new Set(topics.map(t => t.id).filter(id => saved.reviewed?.includes(id)));
+  }
+} catch {}
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify({answers, reviewed:[...reviewed]})); } catch {}
+}
+function addText(tag, value, parent, name) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  if (name) node.className = name;
+  parent.append(node);
+  return node;
+}
+function reason(topic) {
+  const gap = topic.mean - answers[topic.id];
+  return 'Your answer is '+gap+' percentage '+(gap===1?'point':'points')+' below the national respondent average for '+topic.label.toLowerCase()+'. '+topic.use;
+}
+function actionLabel(topic) { return reviewed.has(topic.id) ? 'Revisit resource' : topic.action; }
+function openResource(topic) {
+  activeResource = topic;
+  element('detailType').textContent = topic.type+' · Sample resource';
+  element('detailTitle').textContent = topic.title;
+  element('detailWhy').textContent = reason(topic);
+  element('detailPeer').textContent = topic.evidence;
+  element('detailBody').replaceChildren();
+  topic.body.forEach(text=>addText('li',text,element('detailBody')));
+  element('mark').textContent = reviewed.has(topic.id) ? 'Reviewed · Back to plan' : 'Mark reviewed';
+  element('dialogStatus').textContent='';
+  element('detail').showModal();
+}
+function renderPlan() {
+  const gaps = topics.filter(t=>answers[t.id]<t.mean).sort((a,b)=>(b.mean-answers[b.id])-(a.mean-answers[a.id]));
+  const strengths = topics.filter(t=>answers[t.id]>t.mean).length;
+  const atAverage = topics.length-strengths-gaps.length;
+  element('scores').replaceChildren();
+  for (const t of topics) {
+    const value=answers[t.id], difference=value-t.mean;
+    const row=document.createElement('li'), heading=document.createElement('div'), track=document.createElement('div');
+    heading.className='rowhead';
+    addText('h3',t.label,heading);
+    addText('span',difference>0?'Strength':difference<0?'Growth area':'At average',heading,'verdict '+(difference>0?'up':difference<0?'down':'even'));
+    track.className='track';track.setAttribute('aria-hidden','true');
+    track.style.setProperty('--mine',value+'%');track.style.setProperty('--avg',t.mean+'%');
+    row.append(heading,track);
+    addText('p','You '+value+'%  ·  National respondent average '+t.mean+'%',row,'scoretext');
+    element('scores').append(row);
+  }
+  const counts = [[strengths,'strength','strengths'],[gaps.length,'growth area','growth areas'],[atAverage,'area at average','areas at average']];
+  element('summary').textContent=counts.filter(([n])=>n).map(([n,one,many])=>n+' '+(n===1?one:many)).join('  ·  ');
+  element('others').replaceChildren();
+  element('more').hidden=gaps.length<2;
+  element('resourceAction').hidden=!gaps.length;
+  if (!gaps.length) {
+    element('resourceType').textContent='Survey complete';
+    element('resourceTitle').textContent='Keep building on your practice';
+    element('resourceReason').textContent='All your answers meet or exceed the national respondent averages. Your plan records those results. Retake the survey when your practice changes.';
+    return;
+  }
+  const lead=gaps[0];
+  element('resourceType').textContent=lead.type;
+  element('resourceTitle').textContent=lead.title;
+  element('resourceReason').textContent=reason(lead);
+  element('peer').textContent=lead.social;
+  element('open').textContent=actionLabel(lead)+' →';
+  element('open').onclick=()=>openResource(lead);
+  for (const t of gaps.slice(1)) {
+    const button=document.createElement('button');button.type='button';button.className='other';
+    const words=document.createElement('span');
+    addText('small',t.label+' · '+t.type,words);addText('strong',t.title,words);
+    button.append(words);addText('span',actionLabel(t)+' →',button);
+    button.onclick=()=>openResource(t);element('others').append(button);
+  }
+}
+function showPage(moveFocus=false) {
+  const plan=location.hash==='#plan';
+  element('plan').hidden=!plan;element('survey').hidden=plan;
+  if (plan) renderPlan(); else topics.forEach(t=>element(t.id).value=answers[t.id]);
+  if (moveFocus) element(plan?'planTitle':'surveyTitle').focus();
+}
+element('answers').addEventListener('submit',event=>{
+  event.preventDefault();
+  answers=Object.fromEntries(topics.map(t=>[t.id,element(t.id).valueAsNumber]));
+  save();location.hash='plan';
+});
+element('edit').onclick=()=>{location.hash='survey';};
+element('close').onclick=()=>element('detail').close();
+element('mark').onclick=()=>{
+  const last=activeResource;
+  reviewed.add(last.id);save();element('detail').close();renderPlan();
+  const again=[...document.querySelectorAll('#open, .other')].find(b=>b.textContent.includes(last.title));
+  (again||element('open')).focus();
+};
+window.addEventListener('hashchange',()=>showPage(true));
+showPage();
+</script>
+</body></html>
