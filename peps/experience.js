@@ -213,6 +213,7 @@
 
   function chart(container, rows) {
     if (!rows.length) {
+      delete container.dataset.selectedWeightDate;
       container.innerHTML =
         '<div class="empty-state"><strong>Your progress starts here</strong><p>Log a weight to see your trend.</p></div>';
       return;
@@ -257,10 +258,52 @@
             label = `<text x="${point.x}" y="${y}" text-anchor="middle">${h.formatNumber(point.weight)}</text>`;
           }
         }
-        return `<g><title>${h.shortDate(point.date)}: ${h.formatNumber(point.weight)} lb</title><circle cx="${point.x}" cy="${point.y}" r="3.5"></circle>${label}</g>`;
+        return `<g role="button" tabindex="0" data-weight-point="${point.date}" data-weight="${point.weight}" aria-label="${esc(weightDate(point.date))}: ${h.formatNumber(point.weight)} lb" aria-pressed="false"><title>${esc(weightDate(point.date))}: ${h.formatNumber(point.weight)} lb</title><rect class="weight-point-target" x="${point.x - 22}" y="${point.y - 22}" width="44" height="44" aria-hidden="true"></rect><circle cx="${point.x}" cy="${point.y}" r="3.5"></circle>${label}</g>`;
       })
       .join("");
-    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Weight readings from ${h.shortDate(rows[0].date)} to ${h.shortDate(rows.at(-1).date)}"><desc>${rows.map((row) => `${h.shortDate(row.date)}: ${row.weight} lb`).join("; ")}</desc>${[30, 85, 140, 200].map((y) => `<line x1="${pad}" y1="${y}" x2="${width - pad}" y2="${y}"></line>`).join("")}<polygon points="${points[0].x},205 ${line} ${points.at(-1).x},205"></polygon><polyline points="${line}"></polyline>${marks}<text x="${pad}" y="235" class="axis-label">${h.shortDate(rows[0].date)}</text><text x="${width - pad}" y="235" text-anchor="end" class="axis-label">${h.shortDate(rows.at(-1).date)}</text></svg>`;
+    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Weight readings from ${h.shortDate(rows[0].date)} to ${h.shortDate(rows.at(-1).date)}"><desc>${rows.map((row) => `${h.shortDate(row.date)}: ${row.weight} lb`).join("; ")}</desc>${[30, 85, 140, 200].map((y) => `<line x1="${pad}" y1="${y}" x2="${width - pad}" y2="${y}"></line>`).join("")}<polygon points="${points[0].x},205 ${line} ${points.at(-1).x},205"></polygon><polyline points="${line}"></polyline>${marks}<text x="${pad}" y="235" class="axis-label">${h.shortDate(rows[0].date)}</text><text x="${width - pad}" y="235" text-anchor="end" class="axis-label">${h.shortDate(rows.at(-1).date)}</text></svg><div class="weight-point-detail" role="status" aria-live="polite" aria-atomic="true"></div>`;
+    const targets = [...container.querySelectorAll("[data-weight-point]")];
+    selectWeightPoint(container, targets.find(point => point.dataset.weightPoint === container.dataset.selectedWeightDate) || targets.at(-1));
+  }
+
+  function weightDate(date) {
+    return h.parseDate(date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+  }
+
+  function selectWeightPoint(container, point) {
+    container.dataset.selectedWeightDate = point.dataset.weightPoint;
+    container.querySelectorAll("[data-weight-point]").forEach(node => {
+      node.setAttribute("aria-pressed", String(node === point));
+      node.setAttribute("tabindex", node === point ? "0" : "-1");
+    });
+    container.querySelector(".weight-point-detail").innerHTML = `<strong>${h.formatNumber(Number(point.dataset.weight))} <small>lb</small></strong><time datetime="${point.dataset.weightPoint}">${esc(weightDate(point.dataset.weightPoint))}</time>`;
+  }
+
+  function chartClick(event) {
+    const container = event.currentTarget;
+    const activated = event.target.closest("[data-weight-point]");
+    if (event.detail === 0 && activated) { selectWeightPoint(container, activated); return; }
+    if (!event.target.closest("svg")) return;
+    // Choose the nearest plotted point, even when dense touch targets overlap.
+    const nearest = [...container.querySelectorAll("[data-weight-point]")].map(point => {
+      const box = point.querySelector("circle").getBoundingClientRect();
+      return { point, distance: Math.hypot(event.clientX - box.x - box.width / 2, event.clientY - box.y - box.height / 2) };
+    }).sort((a, b) => a.distance - b.distance)[0];
+    if (nearest?.distance <= 32) selectWeightPoint(container, nearest.point);
+  }
+
+  function chartKey(event) {
+    const point = event.target.closest("[data-weight-point]");
+    if (!point) return;
+    const points = [...event.currentTarget.querySelectorAll("[data-weight-point]")];
+    let selected = point;
+    if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+      const index = event.key === "Home" ? 0 : event.key === "End" ? points.length - 1 : Math.max(0, Math.min(points.length - 1, points.indexOf(point) + (event.key === "ArrowLeft" ? -1 : 1)));
+      selected = points[index];
+      selected.focus();
+    } else if (!["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    selectWeightPoint(event.currentTarget, selected);
   }
 
   function drawCharts() {
@@ -313,6 +356,7 @@
   }
 
   function openEditor() {
+    setSettings("protocol");
     if (!el("protocolDialog").open) el("protocolDialog").showModal();
     el("protocolDialog").scrollTop = 0;
     icons();
@@ -331,10 +375,14 @@
     window.PepsInventoryUI?.render();
     icons();
   }
-  window.PepsExperience = { render, stackCard, closeEditor, drawCharts };
+  window.PepsExperience = { render, stackCard, openEditor, closeEditor, drawCharts };
 
   document.addEventListener("DOMContentLoaded", () => {
     icons();
+    ["dashboardWeightChart", "weightChart"].forEach(id => {
+      el(id).addEventListener("click", chartClick);
+      el(id).addEventListener("keydown", chartKey);
+    });
     document.addEventListener("click", (event) => {
       const button = event.target.closest("button");
       if (!button) return;
@@ -342,14 +390,6 @@
         setSettings("protocol");
         window.PepsApp.navigate("settings");
         el("newPeptideBtn").click();
-      }
-      if (button.id === "newPeptideBtn") openEditor();
-      if (
-        button.hasAttribute("data-edit-peptide") &&
-        event.composedPath().includes(el("stackList"))
-      ) {
-        setSettings("protocol");
-        openEditor();
       }
       if (button.hasAttribute("data-remove-peptide")) {
         window.PepsApp.editPeptide(button.dataset.removePeptide);

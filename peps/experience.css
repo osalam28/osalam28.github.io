@@ -616,6 +616,14 @@ input[type="radio"] {
   font-size: 10px;
   fill: var(--muted);
 }
+.weight-chart [data-weight-point] { cursor: pointer; outline: none; }
+.weight-chart .weight-point-target { fill: transparent; stroke: none; pointer-events: all; }
+.weight-chart [data-weight-point][aria-pressed="true"] circle { fill: #276752; stroke: #fff; stroke-width: 2; r: 5; }
+.weight-chart [data-weight-point]:focus-visible .weight-point-target { stroke: #276752; stroke-width: 2; rx: 4; }
+.weight-point-detail { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; min-height: 48px; padding: 12px 0; border-top: 1px solid var(--line); }
+.weight-point-detail strong { font-size: 20px; color: var(--ink); }
+.weight-point-detail small { font-size: 13px; font-weight: 500; }
+.weight-point-detail time { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
 .metrics-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

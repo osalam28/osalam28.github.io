@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   try {
-    for (const width of [390, 1440]) {
+    for (const width of [320, 390, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -24,6 +24,12 @@ const { pathToFileURL } = require('node:url');
       await page.locator('#passwordInput').fill('test-password');
       await page.locator('#unlockForm button[type=submit]').click();
       await page.locator('[data-nav=settings]').first().click();
+      // Tap the rendered SVG, not the button's empty padding.
+      await page.locator('#stackList [data-edit-peptide="alpha"] svg').click();
+      assert.equal(await page.locator('#protocolDialog').isVisible(), true, 'One icon tap opens the editor');
+      assert.equal(await page.locator('#peptideIdInput').inputValue(), 'alpha');
+      await page.locator('[data-close-protocol]').click();
+      assert.equal(await page.locator('#stackList [data-edit-peptide="alpha"] svg').count(), 1, 'Edit icon remains rendered');
       const removed = width === 390 ? 'alpha' : 'beta';
       await page.locator(`#stackList [data-edit-peptide="${removed}"]`).click();
       await page.locator('#deletePeptideBtn').click();
@@ -39,11 +45,11 @@ const { pathToFileURL } = require('node:url');
       assert.equal(await page.evaluate(id => PepsCore.findPeptide(id).doseAmount, next), 2.5);
       const remaining = await page.locator('#stackList [data-edit-peptide]').evaluateAll(buttons => buttons.map(button => button.dataset.editPeptide));
       for (const id of remaining) {
-        await page.locator(`#stackList [data-edit-peptide="${id}"]`).click();
+        await page.locator(`#stackList [data-edit-peptide="${id}"] svg`).click();
         assert.equal(await page.locator('#peptideIdInput').inputValue(), id);
         await page.locator('[data-close-protocol]').click();
       }
-      await page.locator('#newPeptideBtn').click();
+      await page.locator('#newPeptideBtn svg').click();
       assert.equal(await page.locator('#protocolWizard').isVisible(), true);
       await page.locator('#protocolCancelButton').click();
       assert.equal(await page.locator('#stackList').isVisible(), true);

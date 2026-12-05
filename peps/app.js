@@ -534,10 +534,13 @@
       a("quickCheckinForm").addEventListener("submit", D),
       a("stackList").addEventListener("click", (e) => {
         const t = e.target.closest("[data-edit-peptide]");
-        t && (f(t.dataset.editPeptide), m());
+        if (t) {
+          f(t.dataset.editPeptide);
+          window.PepsExperience.openEditor();
+        }
       }),
       a("newPeptideBtn").addEventListener("click", () => {
-        (m(), y());
+        (m(), y(), window.PepsExperience.openEditor());
       }),
       a("peptideForm").addEventListener("submit", I),
       a("deletePeptideBtn").addEventListener("click", k),
