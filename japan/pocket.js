@@ -86,7 +86,9 @@ function localTripDay() {
   if (la === "12/13/2026" && tokyo <= 14) return 13;
   return days[tokyo] ? tokyo : 0;
 }
-function setTab(tab) {
+function setTab(tab, day) {
+  const mapLink = document.querySelector('.mast nav a[href^="map.html"]');
+  if (mapLink) mapLink.href = day ? "map.html#day=" + day : "map.html";
   document.querySelectorAll("[data-tab]").forEach((link) => {
     if (link.dataset.tab === tab) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -363,8 +365,7 @@ function mealShortcut(steps, index) {
   );
 }
 function renderDay(n, s, k) {
-  setTab("days");
-  document.querySelector('.mast nav a[href*="index.html"]')?.setAttribute("href","map.html#day="+n);
+  setTab("days", n);
   const day = days[n],
     steps = day.segments;
   s = Math.min(steps.length, Math.max(1, Number(s) || 1));
