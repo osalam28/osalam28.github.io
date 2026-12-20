@@ -252,7 +252,7 @@ function renderPlaces() {
 }
 function saveLabel(id) {
   const count = pins[id].saves;
-  if (count === 0) return "Added by you";
+  if (count === 0) return pins[id].sourceLabel || "Added by you";
   return count === 1 ? "1 saved TikTok" : count + " saved TikToks";
 }
 function foodItem(hit, pick, stop) {
