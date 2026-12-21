@@ -38,9 +38,12 @@ function areaAtStop(entry) {
     (foodRows ? '<h4>Food &amp; snacks</h4>'+foodRows : '')+
     (shopRows ? '<h4>Shops</h4>'+shopRows : '')+'</section>';
 }
-function onwardRoute(s) {
+function onwardRoute(s, day) {
   const j=s.onward;
-  return j ? '<section class="map-food"><span class="food-type">When you leave · '+esc(j.mode)+'</span><strong>'+esc(j.title)+'</strong><p>'+esc(j.text)+'</p>'+(j.rain?'<p><strong>If it rains</strong><br>'+esc(j.rain)+'</p>':'')+(j.url?external(j.url,'Open this route in Maps'):'')+'</section>' : '';
+  return j ? '<section class="map-food"><span class="food-type">When you leave · '+esc(j.mode)+'</span><strong>'+esc(j.title)+'</strong><p>'+esc(j.text)+'</p>'+(j.rain?'<p><strong>If it rains</strong><br>'+esc(j.rain)+'</p>':'')+(j.url?external(j.url,'Open this route in Maps'):'')+
+    (j.skip ? '<p><strong>'+esc(j.skip.label)+'</strong></p><p>'+esc(j.skip.text)+'</p>'+
+      external(j.skip.url,'Walking directions')+' · <a href="./#day/'+day+'/'+j.skip.step+'">Open Stop '+j.skip.step+'</a>' : '')+
+    '</section>' : '';
 }
 function placeNoteAtStop(stop, anchor) {
   const note = stop.placeNote;
@@ -55,7 +58,7 @@ function stopPopup(point, day) {
     (entry.s.bookedMeal ? '<p><b>Booked '+esc(entry.s.bookedMeal.toLowerCase())+'</b> · '+esc(entry.s.action)+'</p>' :
       entry.s.booking ? '<p><b>Booked</b></p>' : '')+
     (entry.s.showMapAction && point.a.key===entry.s.anchor ? '<p>'+esc(entry.s.action)+'</p>' : '')+
-    placeNoteAtStop(entry.s,point.a)+foodAtStop(entry.s,entry.foods.filter(hit=>hit.id===entry.s.mealPick || hit.planned))+areaAtStop(entry)+onwardRoute(entry.s)+'</section>').join('')+'</div>';
+    placeNoteAtStop(entry.s,point.a)+foodAtStop(entry.s,entry.foods.filter(hit=>hit.id===entry.s.mealPick || hit.planned))+areaAtStop(entry)+onwardRoute(entry.s,day)+'</section>').join('')+'</div>';
 }
 function showDay(n) {
   selectedDay = n;

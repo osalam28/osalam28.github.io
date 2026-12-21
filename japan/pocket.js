@@ -559,6 +559,13 @@ function renderDay(n, s, k) {
     stopCard +
     areaPanel(stop, context) +
     onward +
+    (journey?.skip
+      ? '<section class="sheet"><h3>' + E(journey.skip.label) + '</h3><p>' +
+        E(journey.skip.text) + '</p><div class="jump">' +
+        external("Walking directions", journey.skip.url, "vbtn") +
+        internal("Open Stop " + journey.skip.step, dayLink(n, journey.skip.step), "vbtn") +
+        "</div></section>"
+      : "") +
     controls +
     extraNotes(n) +
     '<nav class="bottomnav" aria-label="Day resources">' +
