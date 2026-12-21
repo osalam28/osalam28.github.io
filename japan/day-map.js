@@ -54,6 +54,7 @@ function stopPopup(point, day) {
     '<section><p><b>'+entry.label+' · '+esc(entry.s.title)+'</b><br>'+esc(entry.s.time)+' · <a href="./#day/'+day+'/'+(entry.i+1)+'">Open in pocket guide</a></p>'+
     (entry.s.bookedMeal ? '<p><b>Booked '+esc(entry.s.bookedMeal.toLowerCase())+'</b> · '+esc(entry.s.action)+'</p>' :
       entry.s.booking ? '<p><b>Booked</b></p>' : '')+
+    (entry.s.showMapAction && point.a.key===entry.s.anchor ? '<p>'+esc(entry.s.action)+'</p>' : '')+
     placeNoteAtStop(entry.s,point.a)+foodAtStop(entry.s,entry.foods.filter(hit=>hit.id===entry.s.mealPick || hit.planned))+areaAtStop(entry)+onwardRoute(entry.s)+'</section>').join('')+'</div>';
 }
 function showDay(n) {
