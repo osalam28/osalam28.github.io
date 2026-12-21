@@ -91,10 +91,12 @@ function showDay(n) {
   });
   $('results').innerHTML = cards.join('');
   $('count').textContent = day.segments.length+' stops in order · '+day.city+' · Dotted line shows sequence';
+  // Offset the labels of neighboring storefronts, keeping route coordinates exact.
+  const labelAnchors = String(n)==='22' ? {266:[30,15],26:[0,15],50:[30,30],268:[0,30]} : {};
   for(const pt of points.values()){
     const {a,entries}=pt;
     const label=entries.map(e=>e.label).join('/');
-    const marker=L.marker([a.lat,a.lon],{title:label+' · '+a.name,icon:L.divIcon({className:'daymarker',html:label,iconSize:[Math.max(30,10+label.length*8),30]})}).addTo(dayLayer);
+    const marker=L.marker([a.lat,a.lon],{title:label+' · '+a.name,icon:L.divIcon({className:'daymarker',html:label,iconAnchor:labelAnchors[a.key] || null,iconSize:[Math.max(30,10+label.length*8),30]})}).addTo(dayLayer);
     pt.marker=marker;
     marker.bindPopup(()=>stopPopup(pt,n),{maxWidth:320,minWidth:205,autoPanPadding:[15,15]});
   }
@@ -126,7 +128,7 @@ daySelect.onchange=()=>{location.hash='day='+daySelect.value;};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.view==='days'?'day='+selectedDay:b.dataset.view;});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.locate){const pt=pointsByRow.get(b.dataset.locate);map.setView(pt.marker.getLatLng(),16);pt.marker.openPopup();}
+  if(b.dataset.locate){const pt=pointsByRow.get(b.dataset.locate);map.setView(pt.marker.getLatLng(),String(selectedDay)==='22' && [26,266,267,268,50].includes(pt.a.key) ? 18 : 16);pt.marker.openPopup();}
   if(b.dataset.spot!==undefined)openPin(+b.dataset.spot);
   if(b.dataset.visit!==undefined){const id=+b.dataset.visit;visits.has(id)?visits.delete(id):visits.add(id);try{localStorage.setItem('omarJapanVisited20261205',JSON.stringify([...visits]));}catch{}mapView();openPin(id);}
 });
