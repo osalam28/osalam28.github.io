@@ -28,7 +28,7 @@
   const used = (item, vial) => entries(item).filter(([, row]) => row.vialId === vial.id).reduce((sum, [, row]) => sum + row.amountMg, 0);
   const remaining = (item, vial) => vial.initialMg == null ? null : round(vial.initialMg - used(item, vial));
   const activeVial = (item) => item.vials.find(vial => vial.id === item.activeVialId && !vial.closed) || null;
-  const linked = (peptideId) => data().items.find(item => !item.archived && item.peptideId === peptideId);
+  const linked = (peptideId) => peptideId ? data().items.find(item => !item.archived && item.peptideId === peptideId) : undefined;
   function saveItem(input, key) {
     const existing = key ? find(key) : null;
     if (key && !existing) throw new Error("Stock item not found.");

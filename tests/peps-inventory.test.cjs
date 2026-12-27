@@ -21,6 +21,19 @@ function fixture(options = {}) {
 const take = (core, done = true, time = 'pm', date = '2026-10-21') => core.toggleDoseDone({ date, taskId: `example-${time}`, done });
 const open = (inv, item, remainingMg = 40, fromStock = true) => inv.openVial(item.id, { powderMg: 40, bacMl: 2, remainingMg }, fromStock);
 
+test('inventory-only stock is never treated as linked to an unsaved protocol', () => {
+  const { inv } = fixture();
+  const first = inv.saveItem({ name: 'Unassigned one', powderMg: 10, unopened: 3, lowDays: 14 });
+  const second = inv.saveItem({ name: 'Unassigned two', powderMg: 20, unopened: 2, lowDays: 14 });
+  assert.equal(inv.linked(''), undefined);
+  assert.equal(inv.linked(null), undefined);
+  assert.doesNotThrow(() => inv.validateSetup({ source: 'later' }, ''));
+  assert.doesNotThrow(() => inv.validateSetup({ source: 'new', powderMg: 10, unopened: 0, action: 'none' }, ''));
+  assert.doesNotThrow(() => inv.validateSetup({ source: 'existing', itemId: second.id, action: 'keep' }, ''));
+  assert.equal(first.peptideId, '');
+  assert.equal(second.peptideId, '');
+});
+
 test('protocol and inventory save together, rollback restores all state on failure', () => {
   const { core, inv } = fixture();
   const before = JSON.stringify(core.state);
